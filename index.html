@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elizabeth Tinitana — Portfolio</title>
+<meta name="claude:search" content="Portfolio personal de una desarrolladora full stack en formación, diseñado como un taller de reparaciones: cada etapa del currículum es una etiqueta de reparación con número de orden y sello de estado. Incluye trayectoria en tarjetas deslizables, proyectos, herramientas, una sección de equipo con tres gatos y contacto. Estilo de etiquetas amarillas colgadas de un cordel sobre un banco de trabajo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida, directa, con humor de taller.
+   IDEA: la mesa de un taller de reparaciones; cada etapa es una etiqueta de reparación colgada de un cordel.
+   PICTURE: etiquetas amarillas con ojal, cordel y sello rojo de estado.
+   COLOUR/TYPE: banco gris claro, etiqueta amarillo manila, tinta negra, sello rojo; Archivo 900 + Plex Mono solo para nº de orden.
+   LAYOUT: portada con la gran etiqueta, trayectoria en carrusel de etiquetas, proyectos, herramientas, equipo, contacto. */
+:root{color-scheme:light dark;--bg:light-dark(#e9e7e2,#191a1c);--panel:light-dark(#f7f6f3,#232528);--ink:light-dark(#141414,#efece6);--soft:light-dark(#57544e,#b0aca4);--tag:light-dark(#f4d36b,#e9c75c);--tagink:#1a1712;--red:light-dark(#b0261a,#ff8a78);--line:light-dark(#cfccc4,#3a3c40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:12px}
+p{margin:0 0 12px;max-width:66ch}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);font-size:17px;margin-bottom:28px}
+.no{font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.02em}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.tag{position:relative;background:var(--tag);color:var(--tagink);border-radius:6px 26px 26px 6px;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.tag::after{content:"";position:absolute;right:22px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 4px rgba(0,0,0,.12)}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);font-weight:900;font-size:13px;padding:4px 10px;border-radius:6px;transform:rotate(-6deg);}
+.tag .stamp{color:#9a1d0f;border-color:#9a1d0f}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.skip{position:absolute;left:12px;top:-60px;z-index:10;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;font-weight:800}
+.skip:focus{top:12px}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font-weight:900;font-size:18px;text-decoration:none;margin-right:auto}
+.logo span{color:var(--red)}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.top nav a:hover,.top nav a:focus-visible{background:var(--panel);outline:none}
+@media(max-width:600px){.top nav a{padding:8px 8px;font-size:14px}}
+</style>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#inicio">Elizabeth<span>.</span></a>
+  <nav aria-label="Secciones">
+    <a href="#sobre">Sobre mí</a><a href="#trayectoria">Trayectoria</a><a href="#proyectos">Proyectos</a><a href="#equipo">Equipo</a><a href="#contacto">Contacto</a>
+  </nav>
+</div></header>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero{padding-top:clamp(20px,3vw,40px)}
+.hero h1{font-size:clamp(46px,7.4vw,92px);letter-spacing:-.02em}
+.hero .role{font-size:clamp(19px,2vw,23px);font-weight:600;margin:16px 0 10px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;font-weight:800;text-decoration:none;border:2px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.hang{position:relative;padding-top:54px}
+.hang svg.cord{position:absolute;left:0;top:0;width:100%;height:70px;overflow:visible}
+.bigtag{padding:30px 76px 30px 30px;transform:rotate(-2.5deg);transform-origin:90% 0;animation:sway 5s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-1deg)}}
+.bigtag .row{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:2px dashed rgba(0,0,0,.25);padding-bottom:12px;margin-bottom:16px;flex-wrap:wrap}
+.bigtag dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0}
+.bigtag dt{font-weight:600;opacity:.7}
+.bigtag dd{margin:0;font-weight:800}
+.bigtag .stamp{position:absolute;right:58px;bottom:22px;font-size:15px}
+.visual{position:relative;display:grid;justify-items:end;align-self:end}
+.portrait{width:min(100%,400px);height:auto;display:block;filter:drop-shadow(0 14px 24px rgba(0,0,0,.12))}
+.visual .hang{position:relative;justify-self:start;width:min(76%,340px);margin-top:-110px;padding-top:30px}
+.visual .hang svg.cord{display:none}
+.visual .bigtag{font-size:14.5px;padding:24px 64px 24px 22px}
+.visual .bigtag .stamp{position:static;display:inline-block;margin-top:14px;font-size:13px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.visual{justify-items:center}.visual .hang{justify-self:stretch;width:100%;margin-top:-60px}}
+</style>
+<main id="contenido">
+<section class="band hero" id="inicio"><div class="wrap">
+  <div>
+    <h1>Elizabeth Tinitana</h1>
+    <p class="role">Programadora Frontend Junior · Técnica Superior en DAW · Madrid</p>
+    <p class="lead">Llevo años abriendo ordenadores para ver qué les pasa por dentro. Ahora hago lo mismo con el software: entender el problema, arreglarlo y dejarlo mejor de lo que estaba.</p>
+    <div class="cta">
+      <a class="btn solid" href="#trayectoria">Ver mi trayectoria</a>
+      <a class="btn" href="https://github.com/elizabethTinitanaQ">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/elizabethtinitana">LinkedIn</a>
+    </div>
+  </div>
+  <div class="visual">
+  <img class="portrait" src="img/elizabeth.webp" alt="Retrato de Elizabeth Tinitana en blanco y negro" width="574" height="658">
+  </div>
+</div></section>
+
+<style>
+.quick{background:var(--ink);color:var(--bg)}
+.quick .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.qf{padding:22px 20px;border-left:1px solid color-mix(in srgb,var(--bg) 22%,transparent)}
+.qf:first-child{border-left:0;padding-left:0}
+.qf span{display:block;font-size:14px;opacity:.7;margin-bottom:4px}
+.qf b{font-size:17px;line-height:1.35}
+.qf i{font-style:normal;white-space:nowrap}
+@media(max-width:860px){.quick .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.qf:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:480px){.quick .wrap{grid-template-columns:minmax(0,1fr)}.qf{border-left:0;padding-left:0;border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent)}.qf:first-child{border-top:0}}
+</style>
+<section class="quick" aria-label="Resumen rápido"><div class="wrap" style="padding:0 max(5vw,16px)">
+  <div class="qf"><span>Busco</span><b>Desarrolladora Frontend Junior</b></div>
+  <div class="qf"><span>Dónde</span><b><i>Madrid</i> · <i>presencial o híbrido</i></b></div>
+  <div class="qf"><span>Tecnologías</span><b><i>Angular</i> · <i>TypeScript</i> · <i>JavaScript</i> · <i>SQL</i> · <i>Power Platform</i></b></div>
+  <div class="qf"><span>Idiomas</span><b><i>Español nativo</i> · <i>Inglés básico</i></b></div>
+</div></section>
+
+<style>
+.about{background:var(--panel)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.about-side{display:grid;gap:8px;align-content:start}
+.me-pol{margin:0;justify-self:end;width:min(100%,300px);background:#fff;padding:10px 10px 14px;border-radius:6px;transform:rotate(-2.5deg);box-shadow:0 10px 24px rgba(0,0,0,.12);position:relative;z-index:1}
+.me-pol img{width:100%;height:auto;display:block;border-radius:3px}
+.me-pol figcaption{font-size:14px;color:#57544e;padding-top:8px;text-align:center}
+.about-tag{padding-top:10px}
+.about-tag .bigtag{animation:none;transform:rotate(1.5deg);padding-bottom:72px}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.facts li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.facts svg{width:48px;height:48px}
+.facts b{display:block}
+.facts span{color:var(--soft);font-size:15px}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="sobre"><div class="wrap">
+  <div>
+    <h2>De la placa base al código</h2>
+    <p>Soy una persona serena y analítica: me gusta convertir los obstáculos en aprendizaje y actuar con calma y claridad antes que por impulso.</p>
+    <p>Empecé por el hardware —reparar ordenadores y electrónica por mi cuenta— y por la gestión de proyectos en Elecnor, con planos en AutoCAD, Microsoft Project y Access. Después me formé como Técnica Superior en Desarrollo de Aplicaciones Web y he hecho prácticas desarrollando aplicaciones web y automatizando datos con VBA.</p>
+    <p>Ahora sigo formándome en Tajamar con el Máster de Desarrollo Full Stack y Arquitecturas Cloud: TypeScript, Angular, Power Platform y pronto .NET.</p>
+    <p>Busco un puesto de desarrollo en Madrid, presencial o híbrido, en un equipo donde pueda seguir aprendiendo y aportar mi lado técnico de taller.</p>
+  </div>
+  <div class="about-side">
+  <div class="hang about-tag" aria-label="Etiqueta de taller con los datos de Elizabeth">
+    <svg class="cord" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M200 0 C 260 30, 330 40, 352 68" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="1 0" opacity=".55"/><circle cx="200" cy="4" r="6" fill="currentColor" opacity=".7"/></svg>
+    <div class="tag bigtag">
+      <div class="row"><span class="no">ORDEN Nº ET-2026</span><strong>Ficha de técnica</strong></div>
+      <dl>
+        <dt>Nombre</dt><dd>Maritza Elizabeth Tinitana Quezada</dd>
+        <dt>Especialidad</dt><dd>Desarrollo web · Frontend</dd>
+        <dt>Titulación</dt><dd>Técnico Superior en DAW</dd>
+        <dt>Base</dt><dd>Hardware, redes y electrónica</dd>
+        <dt>Ubicación</dt><dd>Madrid, España</dd>
+        <dt>Diagnóstico</dt><dd>Serena, analítica, no se rinde</dd>
+      </dl>
+      <span class="stamp">EN BUSCA DE EMPLEO</span>
+    </div>
+  </div>
+  </div>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:8px;margin:4px 0 22px;flex-wrap:wrap}
+.tabs button{font:800 15px Archivo,sans-serif;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs button:focus-visible,.nav button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 4px 22px;scrollbar-width:thin}
+.card{flex:0 0 min(340px,84%);scroll-snap-align:start;position:relative;padding:24px 66px 26px 22px;min-height:250px;display:flex;flex-direction:column;gap:8px}
+.card::before{content:"";position:absolute;top:-30px;right:31px;width:2px;height:34px;background:var(--soft);opacity:.6}
+.card .no{opacity:.7}
+.card h3{font-size:23px}
+.card .where{font-weight:700}
+.card p{font-size:15px;margin:0}
+.card .stamp{align-self:flex-start;margin-top:auto}
+.card .stamp.done{border-color:#1a1712;color:#1a1712}
+.card:nth-child(odd){transform:rotate(-1deg)}.card:nth-child(even){transform:rotate(1deg)}
+.nav{display:flex;gap:10px;justify-content:flex-end}
+.nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
+</style>
+<section class="band" id="trayectoria"><div class="wrap">
+  <h2>Trayectoria</h2>
+  <p class="lead">Cada etapa, su etiqueta. Desliza o usa las flechas.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-k="form" id="t-form">Formación</button>
+    <button role="tab" aria-selected="false" data-k="exp" id="t-exp">Experiencia</button>
+  </div>
+  <div class="rail" id="rail" tabindex="0" role="tabpanel" aria-label="Tarjetas de trayectoria" aria-live="polite"></div>
+  <div class="nav"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button></div>
+</div></section>
+
+<style>
+.projects{background:var(--panel)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.proj{border:2px solid var(--ink);border-radius:16px;padding:22px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.proj .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.proj h3{font-size:26px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:4px 0 0}
+.chips li{font-size:14px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--tag);color:var(--tagink)}
+.proj .stamp{transform:rotate(-3deg);font-size:12px}
+.proj a.more{margin-top:auto;font-weight:800}
+</style>
+<section class="band projects" id="proyectos"><div class="wrap">
+  <h2>Proyectos</h2>
+  <p class="lead">Lo que tengo en el banco de trabajo ahora mismo.</p>
+  <div class="pgrid">
+    <article class="proj">
+      <div class="head"><h3>FixTrack</h3><span class="stamp">EN DESARROLLO</span></div>
+      <p>Gestión para talleres de reparación informática. El taller registra cada equipo y el cliente sigue el estado de su reparación —recibido, diagnóstico, en reparación, listo— sin tener que llamar.</p>
+      <p>Nace de mi propia experiencia reparando ordenadores: sé exactamente qué pregunta un cliente.</p>
+      <ul class="chips"><li>Angular</li><li>TypeScript</li><li>Git</li><li>n8n para avisos</li></ul>
+      <a class="more" href="https://github.com/elizabethTinitanaQ">Ver en GitHub →</a>
+    </article>
+    <article class="proj">
+      <div class="head"><h3>EcoClean Solutions</h3><span class="stamp">POWER PLATFORM</span></div>
+      <p>Solución de negocio para una empresa de limpieza ecológica construida con Power Platform: tablas de Dataverse, app y automatizaciones.</p>
+      <ul class="chips"><li>Power Apps</li><li>Dataverse</li><li>Power Automate</li></ul>
+      <a class="more" href="https://github.com/elizabethTinitanaQ">Ver en GitHub →</a>
+    </article>
+    <article class="proj">
+      <div class="head"><h3>Este portfolio</h3><span class="stamp">PUBLICADO</span></div>
+      <p>Mi web personal, pensada como la mesa de un taller: cada etapa de mi carrera es una etiqueta de reparación.</p>
+      <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
+      <a class="more" href="https://github.com/elizabethTinitanaQ">Ver el código →</a>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.tool{border-top:4px solid var(--ink);padding-top:12px}
+.tool h3{font-size:19px;margin-bottom:8px}
+.tool .chips li{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+</style>
+<section class="band" id="herramientas"><div class="wrap">
+  <h2>Caja de herramientas</h2>
+  <p class="lead">Lo que uso, ordenado como en un cajón de taller.</p>
+  <div class="tools">
+    <div class="tool"><h3>Frontend</h3><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>Angular</li><li>Liferay 7.4</li></ul></div>
+    <div class="tool"><h3>Low-code y automatización</h3><ul class="chips"><li>Power Apps</li><li>Power Automate</li><li>Dataverse</li><li>n8n</li></ul></div>
+    <div class="tool"><h3>Datos y backend</h3><ul class="chips"><li>SQL</li><li>API REST</li><li>XML, JSON y YAML</li><li>Excel avanzado y VBA</li><li>Access</li><li>.NET (en el máster)</li></ul></div>
+    <div class="tool"><h3>Sistemas y oficio</h3><ul class="chips"><li>Git y GitHub</li><li>Redes</li><li>Reparación de hardware</li><li>AutoCAD</li><li>Microsoft Project</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.team{background:var(--ink);color:var(--bg)}
+.team .lead{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:26px;padding-top:40px}
+.badge{position:relative;background:var(--panel);color:var(--ink);border-radius:18px;padding:26px 22px 22px;text-align:center}
+.badge::before{content:"";position:absolute;left:50%;top:-40px;width:4px;height:52px;margin-left:-2px;background:var(--red)}
+.badge::after{content:"";position:absolute;left:50%;top:10px;width:46px;height:8px;margin-left:-23px;border-radius:4px;background:var(--bg)}
+.badge svg{width:148px;height:148px;margin:12px auto 6px;display:block;border-radius:50%;background:var(--tag)}
+.badge .pic{width:148px;height:148px;margin:12px auto 6px;display:block;border-radius:50%;object-fit:cover;border:4px solid var(--tag)}
+.badge h3{font-size:28px}
+.badge .pos{font-weight:800;color:var(--red);margin:6px 0 8px}
+.badge p{font-size:15px;color:var(--soft);margin:0 auto}
+.badge .no{display:block;margin-top:14px;opacity:.6}
+.meeting{margin:44px 0 0;background:var(--panel);color:var(--ink);border-radius:18px;padding:14px 14px 18px;transform:rotate(-.6deg)}
+.meeting img{width:100%;height:auto;display:block;border-radius:10px}
+.meeting figcaption{padding:14px 6px 0;font-size:16px;color:var(--soft)}
+.meeting figcaption b{color:var(--ink)}
+.memo{margin:44px 0 0;display:grid;grid-template-columns:200px minmax(0,1fr);gap:26px;align-items:center;border:2px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:18px;padding:22px}
+.memo img{width:200px;height:200px;border-radius:50%;object-fit:cover;display:block;border:4px solid var(--bg)}
+.memo-k{font-size:14px;opacity:.75}
+.memo h3{font-size:34px;margin:2px 0}
+.memo .pos{font-weight:800;color:light-dark(#f4d36b,#7a4700);margin-bottom:10px}
+.memo p{color:color-mix(in srgb,var(--bg) 82%,transparent);margin:0 0 8px}
+@media(max-width:600px){.memo{grid-template-columns:minmax(0,1fr);text-align:center}.memo img{margin:0 auto;width:160px;height:160px}}
+.albt{font-size:clamp(26px,3vw,34px);margin:56px 0 18px}
+.album{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:26px}
+.alb h4{margin:0 0 10px;font-size:20px;font-weight:900}
+.alb h4 span{font-weight:600;color:color-mix(in srgb,var(--bg) 70%,transparent);font-size:15px}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pol{margin:0;background:var(--panel);color:var(--ink);padding:8px 8px 10px;border-radius:6px}
+.pol:nth-child(odd){transform:rotate(-1.2deg)}.pol:nth-child(even){transform:rotate(1.2deg)}
+.pol img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;border-radius:3px}
+.pol figcaption{font-size:13.5px;line-height:1.35;padding-top:8px;color:var(--soft)}
+</style>
+<section class="band team" id="equipo"><div class="wrap">
+  <h2>Mi equipo</h2>
+  <p class="lead">Mi equipo de casa: supervisan cada proyecto antes de que salga por la puerta. Cuando hace falta una pausa, ellos la imponen. Después las ideas fluyen.</p>
+  <div class="badges" id="badges"></div>
+  <article class="memo">
+    <img src="img/copito.jpg" alt="Copito, perro blanco, descansando sobre las piernas de Elizabeth" width="480" height="480" loading="lazy">
+    <div>
+      <span class="memo-k">En memoria de</span>
+      <h3>Copito</h3>
+      <div class="pos">Fundador del equipo</div>
+      <p>Benito le hacía la vida imposible de pequeño, hasta que un día Copito se hartó y le respondió a lametazos. Fue el primero en enseñarme que cerrar el portátil también es parte del trabajo: se subía encima y no se movía hasta que hacíamos una pausa.</p>
+      <p>Hoy el equipo sigue su ejemplo. Benito ha tomado el relevo.</p>
+    </div>
+  </article>
+  <figure class="meeting">
+    <img src="img/reunion.jpg" alt="Benito, Rigoberta y Garfiel tumbados juntos en la cama" width="1200" height="675" loading="lazy">
+    <figcaption><b>Reunión semanal del equipo.</b> Benito ya ha aprobado todo (dormido), Rigoberta lo revisa de espaldas y Garfiel es el único que toma notas.</figcaption>
+  </figure>
+  <h3 class="albt">Álbum de personalidad</h3>
+  <div class="album" id="album"></div>
+</div></section>
+
+<style>
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.links{display:grid;gap:12px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border:2px solid var(--ink);border-radius:14px;text-decoration:none;font-weight:800;font-size:18px;min-height:44px}
+.links a span{font-weight:400;font-size:15px;color:var(--soft);overflow-wrap:anywhere}
+.links a:hover,.links a:focus-visible{background:var(--tag);color:var(--tagink);outline:none}
+.links a:hover span,.links a:focus-visible span{color:var(--tagink)}
+footer{padding:22px max(5vw,16px);border-top:1px solid var(--line);color:var(--soft);font-size:14px;text-align:center}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contacto"><div class="wrap">
+  <div>
+    <h2>¿Hablamos?</h2>
+    <p class="lead">Busco un puesto como desarrolladora frontend en Madrid. Si tienes un equipo donde encaje alguien que no se rinde ante un fallo, escríbeme.</p>
+  </div>
+  <div class="links">
+    <a href="mailto:elizabeth_tinitana@hotmail.com">Correo <span>elizabeth_tinitana@hotmail.com</span></a>
+    <a href="https://www.linkedin.com/in/elizabethtinitana">LinkedIn <span>in/elizabethtinitana</span></a>
+    <a href="https://github.com/elizabethTinitanaQ">GitHub <span>elizabethTinitanaQ</span></a>
+  </div>
+</div></section>
+</main>
+<footer>© 2026 Elizabeth Tinitana · Hecho a mano, como una buena reparación.</footer>
+
+<script>
+{
+const data={
+ form:[
+  {no:"F-05",t:"Máster en Desarrollo Full Stack y Arquitecturas Cloud",w:"Tajamar · Madrid · 2026 — 2027",d:"TypeScript, Angular, Power Platform y .NET. Proyecto: FixTrack.",s:"EN CURSO"},
+  {no:"F-04",t:"Power Platform Developer (AB-400)",w:"Certificación Microsoft · con Tajamar",d:"Power Apps, Dataverse y Power Automate. Examen previsto en 2027.",s:"EN PREPARACIÓN"},
+  {no:"F-03",t:"Certificado de Profesionalidad IFCD0111",w:"Tajamar · Madrid",d:"Programación en lenguajes estructurados de aplicaciones de gestión.",s:"COMPLETADO",done:1},
+  {no:"F-02",t:"Técnico Superior en Desarrollo de Aplicaciones Web",w:"Instituto Vista Alegre · Madrid · 2023 — 2025",d:"Desarrollo web en entorno cliente y servidor, bases de datos y diseño de interfaces.",s:"COMPLETADO",done:1},
+  {no:"F-01",t:"Técnico Superior en Sistemas de Telecomunicaciones e Informáticos",w:"Colegio Santa María de los Apóstoles · 2008 — 2010",d:"Sistemas, redes y telecomunicaciones: la base técnica de todo lo demás.",s:"COMPLETADO",done:1}
+ ],
+ exp:[
+  {no:"E-06",t:"Desarrolladora web en prácticas",w:"PinkStone Advertisement Group · Jul — Ago 2026",d:"Mantenimiento de bases de datos, automatización con macros VBA y procesamiento de archivos de datos a gran escala con el equipo de datos.",s:"COMPLETADO",done:1},
+  {no:"E-05",t:"Desarrolladora web en prácticas",w:"Abaco Developments · 2025",d:"Aplicaciones web con HTML, CSS, JavaScript y SQL; planes de prueba, documentación técnica y metodologías ágiles en proyectos reales.",s:"COMPLETADO",done:1},
+  {no:"E-04",t:"Gestión de recursos y logística",w:"CLECE · Hospital Militar Gómez Ulla · 2021 — 2023",d:"Coordinación con otros departamentos, organización de tareas y cumplimiento de estándares de calidad.",s:"COMPLETADO",done:1},
+  {no:"E-03",t:"Administradora",w:"Consulado de Ecuador en Madrid",d:"Gestión documental para auditoría interna, informes administrativos, archivo de expedientes y conciliaciones bancarias.",s:"COMPLETADO",done:1},
+  {no:"E-02",t:"Colaboradora de proyectos",w:"Elecnor · Madrid",d:"Puesta en marcha de proyectos con proveedores y clientes; planos en AutoCAD, Microsoft Project y Access.",s:"COMPLETADO",done:1},
+  {no:"E-01",t:"Reparación de ordenadores y electrónica",w:"Autodidacta",d:"Diagnóstico y reparación de equipos: de aquí sale la idea de FixTrack.",s:"SIEMPRE ACTIVO"}
+ ]};
+const team=[
+ {n:"Rigoberta",p:"Directora de Control de Calidad",d:"Pequeña, elegante y con mucho carácter. Revisa cada línea de código y, si algo no le convence, se tumba encima del teclado hasta que lo arregles. Nadie detecta un fallo antes que ella.",c:["#3b3632","#f3efe9"],no:"EQ-01",img:"img/rigoberta.jpg"},
+ {n:"Benito",p:"Jefe de Descansos",d:"Responsable de que se cumplan los descansos. Cuando toca parar, se sube encima y ronronea hasta que le haces caso. Heredó el puesto de Copito y lo cumple con orgullo.",c:["#c9782f","#f0c48f"],no:"EQ-02",img:"img/benito.jpg"},
+ {n:"Garfiel",p:"Tester de Teclado",d:"El más formal en las fotos y el más caótico en el escritorio. No se pierde una sesión de estudio, sobre todo si hay papeles que aplastar. Pecho blanco, corazón enorme.",c:["#d98b3a","#f7e3c6"],no:"EQ-03",img:"img/garfiel.jpg"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const rail=document.getElementById('rail');
+const render=k=>{rail.innerHTML=data[k].map(x=>`<article class="tag card"><span class="no">ORDEN ${esc(x.no)}</span><h3>${esc(x.t)}</h3><span class="where">${esc(x.w)}</span><p>${esc(x.d)}</p><span class="stamp${x.done?' done':''}">${esc(x.s)}</span></article>`).join('');rail.scrollTo({left:0})};
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(o=>o.setAttribute('aria-selected',o===b));render(b.dataset.k)}));
+const step=dir=>{const c=rail.querySelector('.card');const w=c?c.getBoundingClientRect().width+20:300;rail.scrollBy({left:dir*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+render('form');
+const cat=([f,m])=>`<svg viewBox="0 0 148 148" role="img" aria-label="Ilustración de gato"><path d="M38 62 L44 26 L66 48 Z M110 62 L104 26 L82 48 Z" fill="${f}"/><path d="M47 52 L48 36 L60 48 Z M101 52 L100 36 L88 48 Z" fill="#f2a7a0"/><ellipse cx="74" cy="80" rx="42" ry="38" fill="${f}"/><ellipse cx="74" cy="94" rx="20" ry="15" fill="${m}"/><ellipse cx="58" cy="76" rx="6" ry="8" fill="#1a1712"/><ellipse cx="90" cy="76" rx="6" ry="8" fill="#1a1712"/><circle cx="60" cy="73" r="2" fill="#fff"/><circle cx="92" cy="73" r="2" fill="#fff"/><path d="M70 88 h8 l-4 4z" fill="#e0776d"/><path d="M74 92 q-5 7 -11 4 M74 92 q5 7 11 4" stroke="#1a1712" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M40 88 h-18 M40 94 h-16 M108 88 h18 M108 94 h16" stroke="#1a1712" stroke-width="1.6" opacity=".55"/></svg>`;
+const album=[
+ {n:"Rigoberta",r:"Control de Calidad",f:[["Auditando el portátil… desde dentro."],["Pausa para el café (sin café)."],["Inspección de inventario en la estantería."],["Esa mirada cuando el código no compila."]]},
+ {n:"Benito",r:"Jefe de Descansos",f:[["Trabajando en remoto: debajo del portátil."],["Postura de jefe en la sala de juntas."],["Modo ahorro de energía activado."],["Copito se cansó de las bromas de Benito… y contraatacó a lametazos."]]},
+ {n:"Garfiel",r:"Tester de Teclado",f:[["Revisando apuntes. Muy de cerca."],["Prueba de estrés: superada."],["Portátil cerrado. Fin de la jornada."],["Foto oficial con Rigoberta."]]}
+];
+document.getElementById('album').innerHTML=album.map(a=>`<div class="alb"><h4>${esc(a.n)} <span>· ${esc(a.r)}</span></h4><div class="grid4">${a.f.map((c,i)=>`<figure class="pol"><img src="img/album/${a.n.toLowerCase()}-${i+1}.jpg" alt="${esc(a.n)}: ${esc(c[0])}" width="480" height="480" loading="lazy"><figcaption>${esc(c[0])}</figcaption></figure>`).join('')}</div></div>`).join('');
+document.getElementById('badges').innerHTML=team.map(t=>`<article class="badge">${t.img?`<img class="pic" src="${esc(t.img)}" alt="Foto de ${esc(t.n)}" width="148" height="148">`:cat(t.c)}<h3>${esc(t.n)}</h3><div class="pos">${esc(t.p)}</div><p>${esc(t.d)}</p><span class="no">${esc(t.no)} · Acceso a todas las sillas</span></article>`).join('');
+}
+</script>
+</body>
+</html>
